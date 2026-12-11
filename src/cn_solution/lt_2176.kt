@@ -1,6 +1,6 @@
 package cn_solution
 
-fun countPairs(nums: IntArray, k: Int): Int {
+private fun countPairs(nums: IntArray, k: Int): Int {
     val map = HashMap<Int, ArrayList<Int>>()
     var ans = 0
     for (i in nums.indices) {

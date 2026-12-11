@@ -1,6 +1,6 @@
 package cn_solution
 
-fun minCost(grid: Array<IntArray>): Int {
+private fun minCost(grid: Array<IntArray>): Int {
     val n = grid.size
     val m = grid[0].size
     val row = grid.indices

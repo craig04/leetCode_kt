@@ -1,24 +1,22 @@
 package cn_solution
 
 fun findFarmland(land: Array<IntArray>): Array<IntArray> {
-    val r = land.size
-    val c = land[0].size
-    val result = ArrayList<IntArray>()
-    for (i in land.indices) {
-        for (j in land[i].indices) {
-            if (land[i][j] == 1) {
-                var x = i
-                var y = j
-                while (x != r && land[x][j] == 1) x++
-                while (y != c && land[i][y] == 1) y++
-                for (u in i until x) {
-                    for (v in j until y) {
-                        land[u][v] = 0
-                    }
-                }
-                result.add(intArrayOf(i, j, x - 1, y - 1))
-            }
+    val ans = ArrayList<IntArray>()
+    val n = land.size
+    val m = land.first().size
+    for (t in 0 until n)
+        for (l in 0 until m) {
+            if (land[t][l] == 0 ||
+                t != 0 && land[t - 1][l] != 0 ||
+                l != 0 && land[t][l - 1] != 0
+            ) continue
+            var b = t
+            while (b + 1 != n && land[b + 1][l] == 1)
+                b++
+            var r = l
+            while (r + 1 != m && land[b][r + 1] == 1)
+                r++
+            ans += intArrayOf(t, l, b, r)
         }
-    }
-    return result.toTypedArray()
+    return ans.toTypedArray()
 }
