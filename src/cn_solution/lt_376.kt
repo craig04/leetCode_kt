@@ -1,14 +1,12 @@
 package cn_solution
 
 fun wiggleMaxLength(nums: IntArray): Int {
-    var ans = 1
     var pre = 0
-    for (i in 1 until nums.size) {
+    return (1 until nums.size).count { i ->
         val cur = nums[i - 1].compareTo(nums[i])
-        if (cur != 0 && cur != pre) {
-            ans++
-            pre = cur
-        }
-    }
-    return ans
+        if (cur == 0 || cur == pre)
+            return@count false
+        pre = cur
+        true
+    } + 1
 }
